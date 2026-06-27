@@ -28,6 +28,7 @@ Skills are then available as `google-ads:<skill>` and trigger automatically when
 | Research & Planning | `google-ads-keyword-research` | Keyword set, match types, negatives, ad-group themes |
 | Research & Planning | `google-ads-competitor-intel` | Conquesting keywords and a competitor battlecard |
 | Research & Planning | `google-ads-media-plan` | Quarterly media plan and budget allocation |
+| Research & Planning | `google-ads-roast` | Five-persona council that stress-tests a plan before spend |
 | Build & Launch | `google-ads-campaign-setup` | Account structure and Editor bulk-upload CSV |
 | Build & Launch | `google-ads-ad-copy` | RSA and Performance Max copy with Ad Strength check |
 | Build & Launch | `google-ads-funnel` | Landing-page CRO and conversion-tracking audit |

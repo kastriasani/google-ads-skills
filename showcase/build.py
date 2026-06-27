@@ -36,6 +36,9 @@ CATALOG = [
     ("media-plan", "Quarterly Media Plan", "Research & Planning", "hybrid",
      "A budget with a roadmap attached.",
      "Allocates a quarterly budget across campaign types by efficiency, with conservative, moderate, and aggressive scenarios and a phased 90-day rollout."),
+    ("roast", "Strategy Roast Council", "Research & Planning", "adapted",
+     "Five critics tear your plan apart before you spend.",
+     "Convenes a five-persona adversarial council to pressure-test a Google Ads idea, campaign, media plan, budget, or offer, then a Judge returns one GO, RESHAPE, or KILL verdict with the cheapest 48-hour test to de-risk it before budget goes live."),
     ("campaign-setup", "Campaign Setup & Bulk Upload", "Build & Launch", "new",
      "From structure to an import-ready CSV.",
      "Designs the account structure with naming conventions and match-type strategy, then emits a Google Ads Editor bulk-upload CSV with a pre-launch checklist."),
@@ -540,9 +543,51 @@ def ex_presentation():
     )
 
 
+def ex_roast():
+    verdict = (
+        '<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:6px">'
+        '<div style="font-family:\'Fraunces\',serif;font-size:46px;line-height:1;color:#e8b873">RESHAPE</div>'
+        '<span class="pill" style="border-color:rgba(232,184,115,.4);color:#e8b873">Confidence: medium</span></div>'
+        '<div style="font-size:17px;margin-top:8px">Do not open on broad category terms at full budget. '
+        'Start high-intent and brand-defended, prove the CPA, then scale.</div>'
+        '<div class="note" style="font-style:normal;margin-top:12px">The unit economics only clear the target on '
+        'high-intent traffic. Broad category CPC near $7 with a 4 to 5 percent conversion rate puts CPA around $150, '
+        'above the $96 goal, until the landing page and negatives are tightened.</div>'
+    )
+    risk = '<div style="color:#9aa0b4">Burning 60 percent of the budget on the broad term ' \
+           '"project management software" before the landing page is proven to convert.</div>'
+    upside = '<div style="color:#9aa0b4">48,000 unmet searches a month. At a tightened 6.5 percent conversion ' \
+             'rate the $96 CPA is reachable and ROAS clears 4x.</div>'
+    test = '<div style="color:#eceef4;font-weight:600;margin-bottom:6px">Run a $1,500 high-intent exact-match ad ' \
+           'group for 48 hours.</div><div style="color:#9aa0b4">Read the true CPC and click-to-lead rate before ' \
+           'committing the category budget. It answers the one question the whole plan rests on.</div>'
+    council = table(
+        ["Council member", "Stance", ("Score", True)],
+        [
+            ["The Contrarian", "Broad match will leak spend before the page converts", (tag("5 / 10", "warn"), "num")],
+            ["The Performance Skeptic", "Math works on high-intent, not on category terms", (tag("6 / 10", "warn"), "num")],
+            ["The Account Strategist", "Structure is sound if you split intent tiers", (tag("7 / 10", "good"), "num")],
+            ["The Researcher", "Auction is contested but demand is real", (tag("6 / 10", "warn"), "num")],
+            ["The Searcher", "I would click, but the page must match my query", (tag("7 / 10", "good"), "num")],
+        ],
+    )
+    return (
+        panel("The verdict", verdict)
+        + '<div class="cols c2">'
+        + panel("Biggest risk", risk)
+        + panel("Biggest upside", upside)
+        + "</div>"
+        + panel("The cheapest 48-hour test", test)
+        + panel("The council", council)
+        + '<div class="note">Five persona agents run in parallel and score their own dimension. '
+        'The Judge resolves the tension into one call, never an average.</div>'
+    )
+
+
 EXAMPLES = {
     "research": ex_research, "keyword-research": ex_keyword_research,
     "competitor-intel": ex_competitor_intel, "media-plan": ex_media_plan,
+    "roast": ex_roast,
     "campaign-setup": ex_campaign_setup, "ad-copy": ex_ad_copy, "funnel": ex_funnel,
     "forecast": ex_forecast, "bidding": ex_bidding, "reporting": ex_reporting,
     "audit": ex_audit, "ab-testing": ex_ab_testing, "presentation": ex_presentation,
@@ -557,7 +602,7 @@ def header(active="catalog"):
     return (
         '<div class="top"><div class="wrap"><div class="brand"><span class="dot"></span>'
         'Google Ads <small>Skill Suite</small></div>'
-        '<div class="meta"><span>v0.1.0</span><span><b>13</b> skills</span>'
+        f'<div class="meta"><span>v0.1.0</span><span><b>{len(CATALOG)}</b> skills</span>'
         '<span><b>30+</b> tools</span></div></div></div>'
     )
 
@@ -610,12 +655,12 @@ def render_dashboard():
         + '<div class="hero"><div class="wrap">'
         '<div class="eyebrow">Claude Code plugin</div>'
         '<h1>The complete <em>Google Ads</em> operating system for Claude.</h1>'
-        '<p class="lead">Thirteen skills that take a paid-search account from research to '
+        f'<p class="lead">{len(CATALOG)} skills that take a paid-search account from research to '
         'reporting, each shipping dependency-free tools and a live visual example of its output.</p>'
         '<div class="stats">'
     )
     body += (
-        '<div class="stat"><div class="n">13</div><div class="l">Production skills</div></div>'
+        f'<div class="stat"><div class="n">{len(CATALOG)}</div><div class="l">Production skills</div></div>'
         f'<div class="stat"><div class="n">{total_scripts}</div><div class="l">Bundled CLI tools</div></div>'
         '<div class="stat"><div class="n">4</div><div class="l">Workflow stages</div></div>'
         '<div class="stat"><div class="n">0</div><div class="l">Python dependencies</div></div>'
