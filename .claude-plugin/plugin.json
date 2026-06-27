@@ -1,0 +1,21 @@
+{
+  "name": "google-ads",
+  "version": "0.1.0",
+  "description": "A complete Google Ads operating system for Claude: research, keyword planning, competitor conquesting, quarterly media plans, campaign setup and bulk upload, RSA and Performance Max copy, landing and conversion funnels, budget and results forecasting, bid strategy, reporting and QBRs, account audits, A/B experiments, and client decks.",
+  "author": {
+    "name": "Kastri",
+    "email": "kastriasani@users.noreply.github.com"
+  },
+  "keywords": [
+    "google-ads",
+    "ppc",
+    "sem",
+    "paid-search",
+    "performance-max",
+    "roas",
+    "media-plan",
+    "forecast",
+    "rsa",
+    "qbr"
+  ]
+}

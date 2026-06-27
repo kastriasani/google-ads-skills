@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "google-ads-skills",
+  "displayName": "Google Ads Skills",
+  "description": "An installable suite of Google Ads skills for Claude Code, spanning research, planning, build, optimization, measurement, and client deliverables.",
+  "owner": {
+    "name": "Kastri",
+    "email": "kastriasani@users.noreply.github.com"
+  },
+  "plugins": [
+    {
+      "name": "google-ads",
+      "displayName": "Google Ads",
+      "source": "./",
+      "description": "Research, keyword planning, competitor conquesting, media plans, campaign setup, RSA/PMax copy, funnels, forecasting, bidding, reporting, audits, A/B testing, and decks for Google Ads.",
+      "version": "0.1.0",
+      "category": "marketing",
+      "keywords": ["google-ads", "ppc", "sem", "paid-search", "roas"]
+    }
+  ]
+}
